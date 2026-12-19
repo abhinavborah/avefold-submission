@@ -30,7 +30,7 @@ See the [session trace](./session_trace.md) for implementation and validation no
 
 ## Addendum — 2026-12-19
 
-The current page uses [styles.css](../styles.css), [script.js](../script.js), and the optimized [portrait](../me-professional.webp). The source photo was 800 × 800 PNG at about 1 MB; the WebP is 800 × 800 and about 51 KB. Typography uses Playfair Display for the name and Bricolage Grotesque for interface text, with system fallbacks if Google Fonts cannot load.
+The page uses [styles.css](../styles.css), [script.js](../script.js), and the optimized [portrait](../assets/me-professional.webp). The source photo was 800 × 800 PNG at about 1 MB; the WebP is 800 × 800 and about 51 KB. Typography uses Playfair Display for the name and Bricolage Grotesque for interface text, with system fallbacks if Google Fonts cannot load.
 
 Accessibility review covers WCAG 2.2 AA checks implemented in the source: semantic headings, alternative text for the portrait, a keyboard-operable theme button with visible focus, 44 px minimum button height, responsive reflow, reduced-motion support, and text color contrast. Checked theme text pairs exceed 4.5:1. This is a source-level check, not a full WCAG conformance claim; rendered browser and assistive-technology testing remains outstanding because local-file browser access is blocked.
 
@@ -93,6 +93,10 @@ Increased skill icons to 28 px and link icons to 24 px, with 84 px skill cells a
 After reviewing the pixel-snapped translation, the user asked to restore the earlier 3D tilt and accepted brief rendering softness while the card is angled. The wrapper again applies mouse-only perspective rotation, capped at 1.8 degrees, with a 180 ms Bézier transition; it returns to an untransformed state on pointer leave. The photo has no CSS blur filter. Browser interpolation during perspective transforms can still soften the image and text while angled; no reliable cross-browser CSS fix was found. Sources: [WebKit report on blurry text with 3D rotation](https://bugs.webkit.org/show_bug.cgi?id=278043) and [Chrome compositing guidance](https://developer.chrome.com/blog/re-rastering-composite).
 
 Playwright confirmed pointer tilt at 320, 360, 375, 768, and 1440 px without horizontal overflow. At 375 px, the card reached about 1.7 degrees at the sampled pointer location, reset to no transform on leave, and used no CSS blur filter on the portrait. Keyboard flip still worked with the hidden face inert. Reduced motion disabled tilt, and the browser reported zero errors and warnings.
+
+## Addendum — 2026-12-19
+
+Moved the optimized portrait into `assets/` and updated the page source. Added lossless WebP light and dark overviews in the same directory and a short root README with the previews and local opening instructions.
 
 ## Addendum — 2026-12-19
 

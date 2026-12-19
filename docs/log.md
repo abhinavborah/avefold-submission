@@ -59,3 +59,7 @@ timestamp: 2026-12-19T11:29:05Z
 ## 2026-12-19 — Display the selected accent name
 
 - Kept the Accent legend neutral and added the selected color name beside it. Tested all five choices, reload persistence, and invalid-value fallback; details are recorded in [profile_page.md](./profile_page.md) and [session_trace.md](./session_trace.md).
+
+## 2026-12-19 — Add mode previews and organize image assets
+
+- Added a short README with light and dark previews, moved the portrait under `assets/`, and converted both overview images to lossless WebP. Details are in [profile_page.md](./profile_page.md) and [session_trace.md](./session_trace.md).

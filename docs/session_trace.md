@@ -101,3 +101,8 @@ Implementation details and limits are in [profile_page.md](./profile_page.md). T
 
 1. Kept the “Accent” legend text neutral and added the current color name beside it, styled with the selected accent. The live label initializes from the saved preference and updates with the native radio selection.
 2. Playwright selected orange, aqua, blue, purple, and red and confirmed each label. It checked theme and accent persistence, invalid accent fallback to Orange, and no horizontal overflow at 320 px and 375 px. There were zero console errors or warnings. No palette values changed.
+
+## 2026-12-19 — Add README previews and organize images
+
+1. Moved the existing optimized portrait to `assets/me-professional.webp` and updated its HTML and documentation references.
+2. Converted the 1920 × 1080 light and dark overview PNGs to lossless WebP in `assets/` and added a short root README with both previews and local opening instructions.
