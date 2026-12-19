@@ -25,6 +25,7 @@ if (themeColor) {
 document.addEventListener("DOMContentLoaded", () => {
   const card = document.querySelector(".card");
   const stage = document.querySelector(".tilt-stage");
+  const faces = document.querySelector(".faces");
   const flipButton = document.querySelector(".details-toggle");
   const themeButton = document.querySelector(".theme-toggle");
   const front = document.querySelector(".front-face");
@@ -88,11 +89,18 @@ document.addEventListener("DOMContentLoaded", () => {
       stage.style.setProperty("--tilt-x", `${-y * 3.6}deg`);
       stage.style.setProperty("--tilt-y", `${x * 3.6}deg`);
       stage.classList.add("is-pointer-moving");
+      faces.style.setProperty("--shadow-offset-x", `${-x * 12}px`);
+      faces.style.setProperty(
+        "--shadow-offset-y",
+        `calc(var(--shadow-rest-y) - ${y * 12}px)`,
+      );
     });
     stage.addEventListener("mouseleave", () => {
       stage.classList.remove("is-pointer-moving");
       stage.style.removeProperty("--tilt-x");
       stage.style.removeProperty("--tilt-y");
+      faces.style.removeProperty("--shadow-offset-x");
+      faces.style.removeProperty("--shadow-offset-y");
     });
   }
 });
