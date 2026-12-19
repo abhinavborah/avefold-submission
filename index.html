@@ -3,60 +3,34 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Your Name | Profile</title>
-    <style>
-      :root {
-        color-scheme: light;
-        font-family: system-ui, sans-serif;
-        background: #f2f3f5;
-        color: #202124;
-      }
-
-      :root[data-theme="dark"] {
-        color-scheme: dark;
-        background: #202124;
-        color: #f2f3f5;
-      }
-
-      * { box-sizing: border-box; }
-      body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; }
-      .profile-card { width: min(100%, 420px); padding: 28px; border: 1px solid #8885; border-radius: 20px; background: color-mix(in srgb, currentColor 6%, transparent); }
-      .toolbar { display: flex; justify-content: flex-end; }
-      button { min-height: 44px; padding: 0 14px; border: 1px solid #8888; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; }
-      h1 { margin: 24px 0 4px; font-size: clamp(2rem, 10vw, 2.6rem); line-height: 1.05; }
-      p { line-height: 1.5; }
-      ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
-      li { padding: 8px 12px; border: 1px solid #8886; border-radius: 999px; }
-      @media (max-width: 420px) { .profile-card { padding: 22px; } }
-    </style>
+    <meta name="theme-color" content="#f7f4e9" />
+    <meta name="description" content="Abhinav Borah, software and AI/ML engineer." />
+    <title>Abhinav Borah | Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
   </head>
   <body>
-    <main class="profile-card">
-      <div class="toolbar">
-        <button id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false">Light mode</button>
-      </div>
-      <h1>Your Name</h1>
-      <p>Your professional role</p>
-      <ul aria-label="Technical skills">
-        <li>Skill One</li>
-        <li>Skill Two</li>
-        <li>Skill Three</li>
-      </ul>
+    <main class="page">
+      <article class="profile-card" aria-label="Abhinav Borah profile">
+        <div class="toolbar">
+          <button class="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false">Light mode</button>
+        </div>
+        <div class="portrait-ring">
+          <img class="portrait" src="me-professional.webp" width="800" height="800" alt="Abhinav Borah in glasses and a blue shirt, standing in front of a red brick wall" />
+        </div>
+        <h1>Abhinav Borah</h1>
+        <p class="role">Software Engineer <span aria-hidden="true">·</span> AI/ML Engineer</p>
+        <p class="intro">I build software, developer tools, and AI systems.</p>
+        <h2>Skills</h2>
+        <ul class="skills">
+          <li>Python</li>
+          <li>React</li>
+          <li>Kubernetes</li>
+        </ul>
+      </article>
     </main>
-    <script>
-      const root = document.documentElement;
-      const toggle = document.querySelector("#theme-toggle");
-      const savedTheme = localStorage.getItem("profile-theme");
-      if (savedTheme === "dark" || savedTheme === "light") root.dataset.theme = savedTheme;
-      toggle.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
-      toggle.textContent = root.dataset.theme === "dark" ? "Dark mode" : "Light mode";
-      toggle.addEventListener("click", () => {
-        root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-        localStorage.setItem("profile-theme", root.dataset.theme);
-        toggle.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
-        toggle.textContent = root.dataset.theme === "dark" ? "Dark mode" : "Light mode";
-      });
-    </script>
   </body>
 </html>
