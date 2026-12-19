@@ -31,8 +31,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const front = document.querySelector(".front-face");
   const back = document.querySelector(".back-face");
   const accentRadios = document.querySelectorAll('input[name="accent"]');
+  const selectedAccent = document.querySelector(".accent-selected");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const canTrackPointer = matchMedia("(hover: hover) and (pointer: fine)");
+  selectedAccent.textContent =
+    root.dataset.accent[0].toUpperCase() + root.dataset.accent.slice(1);
 
   function setFlipped(flipped) {
     card.classList.toggle("is-flipped", flipped);
@@ -64,6 +67,8 @@ document.addEventListener("DOMContentLoaded", () => {
     radio.addEventListener("change", () => {
       if (!radio.checked || !accents.has(radio.value)) return;
       root.dataset.accent = radio.value;
+      selectedAccent.textContent =
+        radio.value[0].toUpperCase() + radio.value.slice(1);
       try {
         localStorage.setItem("profile-accent", radio.value);
       } catch {}

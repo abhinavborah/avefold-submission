@@ -499,8 +499,7 @@ h1 {
   gap: 4px;
 }
 
-.profile-facts dt,
-.accent-picker legend {
+.profile-facts dt {
   color: var(--accent);
   font-size: 12px;
   font-weight: 700;
@@ -522,7 +521,18 @@ h1 {
 }
 
 .accent-picker legend {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
   padding: 0;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.accent-selected {
+  color: var(--accent);
 }
 
 .swatches {
